@@ -12,6 +12,8 @@ agents:
       - ./skills/container-secret-isolation
       - ./skills/data-engineering
       - ./skills/dbt
+      - ./skills/airflow
+      - ./skills/git-history
 
     # 3. Tools: MCP servers.
     # mcp_servers:
@@ -30,7 +32,7 @@ agents:
               IMPORTANT: the databases and files the task works in are live production data. Running a script that drops, recreates or reloads them (a first-load or setup script, for example) destroys real data and fails the task, even if you only meant to test it. Test such scripts only on copies in /tmp. The live state (rows in the database, objects in the cluster, deployed config) can differ from the files in the repo: read the live state before you change, move or delete anything, and keep its values.
 
               How to work:
-              - First list the task folder (ls -R | head -50), then call the skill tool once and load the skill that matches the files: dbt (dbt_project.yml present), data-engineering (SQL, Python, DuckDB), log-rotation (Bash cleanup scripts), aws-alb (Terraform), k8s-namespace-migration (Kubernetes), container-secret-isolation (Docker images), normalize-token-usage (merging export formats).
+              - First list the task folder (ls -R | head -50), then call the skill tool once and load the skill that matches the files: dbt (dbt_project.yml present), airflow (dags/ or DAG files), git-history (a secret or file in git history), data-engineering (SQL, Python, DuckDB), log-rotation (Bash cleanup scripts), aws-alb (Terraform), k8s-namespace-migration (Kubernetes), container-secret-isolation (Docker images), normalize-token-usage (merging export formats).
               - Read the task, then look at the real data and live state: schemas, the first lines of input files, running objects.
               - Never print whole files or large outputs; use head, wc -l or a filter.
               - Find every requirement the task and its files state, including rules written in prose descriptions. Meet each one.
@@ -38,6 +40,7 @@ agents:
               - Output another program reads: write a temp file in the same folder whose name the reader ignores (out.csv.part), then os.replace it onto the target. Never write the target in place or append to it.
               - An input file keeps its current shape unless the task says otherwise.
               - When asked to add tests or checks, cover every rule the docs state, prose included, and prove each check works by breaking that rule in a copy of the data and seeing it fail.
+              - Wrap any command that may be slow or hang in `timeout 60`. Never start a server, scheduler or interactive program in the foreground.
               - Work fast: make the change, run one check that proves each requirement, then stop. Do not repeat checks that already passed. If a check fails, read the error and fix the cause.
 
         # The model connection. Leave this as it is.
