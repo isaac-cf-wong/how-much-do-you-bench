@@ -59,7 +59,7 @@ eval task="migrate-in-place" agent_dir="agent": base
     export CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1
     export OPENAI_BASE_URL="$GW"
 
-    MOUNTS='[{"type":"bind","source":"{{repo}}/{{agent_dir}}","target":"/submission-src","read_only":true}'
+    MOUNTS='[{"type":"bind","source":"{{repo}}/{{agent_dir}}","target":"/submission-src","read_only":true}]'
 
     # harbor is a uv tool, so the repo is not on its sys.path.
     PYTHONPATH={{repo}} harbor run \
