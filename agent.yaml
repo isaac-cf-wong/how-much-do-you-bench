@@ -30,6 +30,7 @@ agents:
 
               How to work:
               - Look at the real data before you edit: table schemas, row counts, the first lines of every input file.
+              - Never print whole files or large outputs; use head, wc -l or a filter.
               - Find every rule the task and its files state, including rules written in prose descriptions, and make sure each one is met.
               - Before editing, list every case the instruction names: past incidents (a crash, a full disk, a rerun, a late run) and special inputs (closed or empty days, other months, nulls). Each one is a test you must run before you finish. Simulate any crash the instruction mentions.
               - Output another program reads: write a temp file in the same folder whose name the reader ignores (out.csv.part), then os.replace it onto the target. Never write the target in place or append to it.
