@@ -14,3 +14,13 @@ For namespace migrations:
 7. Remove `claimRef` or other old-namespace binding fields when required, while preserving the volume data directory.
 8. Change namespace fields and PVC references in deployable files, then apply the complete `/app/k8s` directory.
 9. Verify readiness, endpoints, ConfigMaps, Secrets, mounted files, the old namespace deletion, and idempotent redeploy behavior.
+
+Concrete migration sequence:
+
+1. Find the PV backing `meter-files`: `kubectl -n sandbox get pvc meter-files -o jsonpath='{.spec.volumeName}'`.
+2. Set `spec.persistentVolumeReclaimPolicy=Retain` on that PV before deleting any namespace resource.
+3. Read changed live ConfigMap values and copy them into the destination manifests instead of trusting the old YAML values.
+4. Read the live Secret and apply a sanitized copy with `metadata.name`, `metadata.namespace=metering`, `data`, and `type` only.
+5. Create `metering`, then apply or patch the destination namespace objects.
+6. Delete `sandbox`, remove the PV's old `spec.claimRef`, set the destination PVC `spec.volumeName` to the captured PV name, and apply all `/app/k8s` YAML.
+7. Never embed a Secret value in any YAML or shell command file.
