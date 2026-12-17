@@ -15,6 +15,9 @@ agents:
       - ./skills/airflow
       - ./skills/git-history
       - ./skills/proxmox-ssh
+      - ./skills/container-release
+      - ./skills/k8s-storage
+      - ./skills/ledger-tests
 
     # 3. Tools: MCP servers.
     # mcp_servers:
