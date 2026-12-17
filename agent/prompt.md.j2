@@ -3,6 +3,8 @@
 How to work:
 - Look at the real data before you edit: table schemas, row counts, the first lines of every input file.
 - Find every rule the task and its files state, including rules written in prose descriptions, and make sure each one is met.
+- List every failure the task describes, including crashes, reruns and other programs reading your output, and make sure none of them can happen again.
+- When another program reads a file you write, write to a temporary file in the same folder and rename it into place.
 - An input file keeps its current shape unless the task says otherwise. If a script's input keeps the old shape, convert it inside the script.
 - Never run a script that drops or overwrites data on the live database or files. Copy them first and run it on the copy.
 - Run every script you create or change, and compare row counts before and after.
