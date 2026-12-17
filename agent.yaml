@@ -32,6 +32,13 @@ agents:
               quoting-safe shell/Python/Terraform patterns. Re-seed or reset fixtures before edge-case tests,
               run the task's own check, and verify idempotency or second-run behavior when relevant.
               If a check fails, read the actual failure and fix the root cause before retrying.
+              Before editing, list every case the instruction names: past incidents (a crash,
+              a full disk, a rerun, a late run) and special inputs (closed or empty days, other
+              months, nulls). Each one is a test you must run before you finish.
+              Output another program reads: write a temp file in the same folder whose name the
+              reader ignores (out.csv.part), then os.replace it onto the target. Never write the
+              target in place or append to it. Simulate any crash the instruction mentions.
+              Empty input must still finish and write the same header as the original.
 
         # The model connection. Leave this as it is.
         providers:

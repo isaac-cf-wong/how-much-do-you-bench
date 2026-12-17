@@ -1,6 +1,8 @@
 set dotenv-load := true
 gateway_url := env_var_or_default("GATEWAY_URL", "https://bench-llm.playground.dataminded.cloud/v1")
 api_url := env_var_or_default("API_URL", "https://bench.playground.dataminded.cloud")
+# Forward slashes, so the path survives bash and JSON on Windows; a no-op elsewhere.
+repo := replace(justfile_directory(), "\\", "/")
 
 # The deployed gateway, so a fresh clone can run a task with nothing but a team
 # key. Point GATEWAY_URL at http://host.docker.internal:4000/v1 to use a local
@@ -57,10 +59,10 @@ eval task="migrate-in-place" agent_dir="agent": base
     export CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1
     export OPENAI_BASE_URL="$GW"
 
-    MOUNTS='[{"type":"bind","source":"{{justfile_directory()}}/{{agent_dir}}","target":"/submission-src","read_only":true}'
+    MOUNTS='[{"type":"bind","source":"{{repo}}/{{agent_dir}}","target":"/submission-src","read_only":true}'
 
     # harbor is a uv tool, so the repo is not on its sys.path.
-    PYTHONPATH={{justfile_directory()}} harbor run \
+    PYTHONPATH={{repo}} harbor run \
       --config agent.yaml -p "$P" -n 1 -o jobs --job-name "$JOB" -y \
       --mounts "$MOUNTS]" \
       --ae SUBMISSION_LOCAL_DIR=/submission-src \
@@ -162,7 +164,7 @@ cancel submission_id:
     echo
 
 show-config agent_dir="agent":
-    PYTHONPATH={{justfile_directory()}} harbor run --config agent.yaml -p tasks/incremental-dupes --print-config
+    PYTHONPATH={{repo}} harbor run --config agent.yaml -p tasks/incremental-dupes --print-config
 
 #
 # Confirm a task is solvable and that its verifier actually fails when unsolved.
