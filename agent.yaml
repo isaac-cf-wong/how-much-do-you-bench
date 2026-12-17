@@ -2,12 +2,62 @@
 # Only the FIRST entry is graded, so put the one you mean on top.
 
 agents:
+  - name: opencode-v2
+    model_name: gateway/gemma
+
+    # 2. Skills: folders with a SKILL.md, committed in this repo.
+    skills:
+      - ./skills/normalize-token-usage
+      - ./skills/log-rotation
+      - ./skills/aws-alb
+
+    # 3. Tools: MCP servers.
+    # mcp_servers:
+    #   - name: context7                  # looks up current library docs
+    #     transport: streamable-http      # without this line it never connects
+    #     url: https://mcp.context7.com/mcp
+
+    kwargs:
+      disable_web_search: true   # keep: a web search makes the run fail
+      opencode_config:
+        # 1. System prompt. Start here: uncomment, then say how to work.
+        # It replaces opencode's own prompt.
+        #
+        agents:
+          build:
+            system: |
+              You are a careful data engineer working in a Linux container.
+              Read the task, fixtures, local documentation, and existing implementation before editing.
+              Make the smallest complete change, preserve private and existing behavior, and use null-safe,
+              quoting-safe shell/Python/Terraform patterns. Re-seed or reset fixtures before edge-case tests,
+              run the task's own check, and verify idempotency or second-run behavior when relevant.
+              If a check fails, read the actual failure and fix the root cause before retrying.
+
+        # The model connection. Leave this as it is.
+        providers:
+          gateway:
+            package: "@ai-sdk/openai-compatible"
+            settings:
+              baseURL: "{env:GATEWAY_URL}"
+              apiKey: "{env:GATEWAY_API_KEY}"
+            models:
+              gemma:
+                capabilities:
+                  tools: true
+                compatibility:
+                  reasoningField: reasoning_content
+                limit:
+                  context: 262144
+                  output: 8192
+                settings:
+                  reasoningEffort: high
+
   - name: pi
     model_name: openai/gemma
     kwargs:
-      model_api: openai-completions   # pi does not start without it
+      model_api: openai-completions
       thinking: high
-      prompt_template_path: agent/prompt.md.j2   # wraps every task instruction
+      prompt_template_path: agent/prompt.md.j2
 
   # Other harnesses. Uncomment one and move it to the top.
   #
