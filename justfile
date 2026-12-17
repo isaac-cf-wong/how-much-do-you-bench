@@ -64,7 +64,7 @@ eval task="migrate-in-place" agent_dir="agent": base
     # harbor is a uv tool, so the repo is not on its sys.path.
     PYTHONPATH={{repo}} harbor run \
       --config agent.yaml -p "$P" -n 1 -o jobs --job-name "$JOB" -y \
-      --mounts "$MOUNTS" \
+      --mounts "$MOUNTS]" \
       --ae SUBMISSION_LOCAL_DIR=/submission-src \
       --ae GATEWAY_URL="$GW" \
       --ae GATEWAY_API_KEY="$KEY" --ae ANTHROPIC_API_KEY="$KEY" \
