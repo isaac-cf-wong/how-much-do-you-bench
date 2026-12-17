@@ -8,6 +8,16 @@ agents:
       - ./skills/normalize-token-usage
       - ./skills/log-rotation
       - ./skills/aws-alb
+      - ./skills/k8s-namespace-migration
+      - ./skills/container-secret-isolation
+      - ./skills/data-engineering
+
+    # 3. Tools: MCP servers.
+    # mcp_servers:
+    #   - name: context7                  # looks up current library docs
+    #     transport: streamable-http      # without this line it never connects
+    #     url: https://mcp.context7.com/mcp
+
     kwargs:
       disable_web_search: true   # keep: a web search makes the run fail
       opencode_config:
