@@ -30,7 +30,7 @@ agents:
               IMPORTANT: the databases and files the task works in are live production data. Running a script that drops, recreates or reloads them (a first-load or setup script, for example) destroys real data and fails the task, even if you only meant to test it. Test such scripts only on copies in /tmp. The live state (rows in the database, objects in the cluster, deployed config) can differ from the files in the repo: read the live state before you change, move or delete anything, and keep its values.
 
               How to work:
-              - First call the skill tool once and load the skill that matches the task: dbt (dbt projects), data-engineering (SQL, Python, DuckDB), log-rotation (Bash cleanup scripts), aws-alb (Terraform), k8s-namespace-migration (Kubernetes), container-secret-isolation (Docker images), normalize-token-usage (merging export formats).
+              - First list the task folder (ls -R | head -50), then call the skill tool once and load the skill that matches the files: dbt (dbt_project.yml present), data-engineering (SQL, Python, DuckDB), log-rotation (Bash cleanup scripts), aws-alb (Terraform), k8s-namespace-migration (Kubernetes), container-secret-isolation (Docker images), normalize-token-usage (merging export formats).
               - Read the task, then look at the real data and live state: schemas, the first lines of input files, running objects.
               - Never print whole files or large outputs; use head, wc -l or a filter.
               - Find every requirement the task and its files state, including rules written in prose descriptions. Meet each one.
